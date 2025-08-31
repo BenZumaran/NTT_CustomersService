@@ -1,10 +1,8 @@
 package com.nttdata.mapper;
 
 import com.nttdata.domain.Customer;
-import com.nttdata.model.Address;
-import com.nttdata.model.CustomerCreateRequest;
-import com.nttdata.model.CustomerRequest;
-import com.nttdata.model.CustomerResponse;
+import com.nttdata.model.*;
+
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
 import org.openapitools.jackson.nullable.JsonNullable;
@@ -93,4 +91,14 @@ public final class CustomerMapper {
 
     return resp;
   }
+
+  public static EligibilityResponse toElegibilityDTO(Customer customer){
+      EligibilityResponse eligibilityResponse = new EligibilityResponse();
+      eligibilityResponse.setCustomerId(customer.getId());
+      eligibilityResponse.setType(customer.getType());
+      eligibilityResponse.setProfile(customer.getSegment());
+      eligibilityResponse.setHasActiveCreditCard(customer.getActive());
+      return eligibilityResponse;
+  }
+
 }

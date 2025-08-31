@@ -3,6 +3,7 @@ package com.nttdata.service;
 import com.nttdata.domain.Customer;
 import com.nttdata.model.CustomerSegment;
 import com.nttdata.model.CustomerType;
+import com.nttdata.model.EligibilityResponse;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
@@ -19,4 +20,7 @@ public interface CustomerService {
   Mono<Void> delete(String id);
 
   Mono<Customer> findActiveByDocumentNumber(String documentNumber);
+
+  Mono<Customer> findFirstByDocumentNumberAndActiveIsTrue(String documentNumber);
+
 }

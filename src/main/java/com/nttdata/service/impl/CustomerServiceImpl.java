@@ -1,8 +1,10 @@
 package com.nttdata.service.impl;
 
 import com.nttdata.domain.Customer;
+import com.nttdata.mapper.CustomerMapper;
 import com.nttdata.model.CustomerSegment;
 import com.nttdata.model.CustomerType;
+import com.nttdata.model.EligibilityResponse;
 import com.nttdata.repository.CustomerRepository;
 import com.nttdata.service.CustomerService;
 import java.util.Optional;
@@ -174,4 +176,10 @@ public class CustomerServiceImpl implements CustomerService {
     }
     return null;
   }
+
+  @Override
+  public Mono<Customer> findFirstByDocumentNumberAndActiveIsTrue(String documentNumber){
+    return repo.findFirstByDocumentNumberAndActiveIsTrue(documentNumber);
+  }
+
 }

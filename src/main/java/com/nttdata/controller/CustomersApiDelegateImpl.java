@@ -1,11 +1,7 @@
 package com.nttdata.controller;
 
 import com.nttdata.mapper.CustomerMapper;
-import com.nttdata.model.CustomerCreateRequest;
-import com.nttdata.model.CustomerRequest;
-import com.nttdata.model.CustomerResponse;
-import com.nttdata.model.CustomerSegment;
-import com.nttdata.model.CustomerType;
+import com.nttdata.model.*;
 import com.nttdata.service.CustomerService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -46,7 +42,6 @@ public class CustomersApiDelegateImpl implements CustomersApiDelegate {
   @Override
   public Mono<ResponseEntity<CustomerResponse>> getCustomerById(
       String id, ServerWebExchange exchange) {
-
     return service.findById(id).map(CustomerMapper::toResponse).map(ResponseEntity::ok);
   }
 
@@ -66,4 +61,19 @@ public class CustomersApiDelegateImpl implements CustomersApiDelegate {
 
     return service.delete(id).thenReturn(ResponseEntity.noContent().<Void>build());
   }
+
+  @Override
+  public Mono<ResponseEntity<EligibilityResponse>> getEligibility(String documentNumber,
+                                                                    ServerWebExchange exchange){
+      return service.findFirstByDocumentNumberAndActiveIsTrue(documentNumber)
+              .map(CustomerMapper::toElegibilityDTO)
+              .map(ResponseEntity::ok);
+  }
+
+  @Override
+  public Mono<ResponseEntity<CustomerResponse>> getCustomerByDocument(String number,
+                                                               ServerWebExchange exchange){
+      return service.findActiveByDocumentNumber(number).map(CustomerMapper::toResponse).map(ResponseEntity::ok);
+  }
+
 }
